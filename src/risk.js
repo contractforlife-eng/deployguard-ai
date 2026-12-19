@@ -1,5 +1,6 @@
 export function assess(input) {
  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new TypeError('Expected deployment context');
+ if(input.criticalVulnerabilities!==undefined && (!Number.isSafeInteger(input.criticalVulnerabilities)||input.criticalVulnerabilities<0)) throw new TypeError('Invalid vulnerability count');
  const findings=[];
  const add=(id,weight,reason)=>findings.push({id,weight,reason});
  if(input.testsPassed!==true)add('tests',35,'Require passing tests');
