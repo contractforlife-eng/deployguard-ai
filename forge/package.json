@@ -1,0 +1,11 @@
+{
+  "name": "deployguard-forge",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "@forge/bridge": "^5.0.0",
+    "react": "^18.2.0"
+  }
+}
