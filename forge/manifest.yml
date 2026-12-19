@@ -1,0 +1,17 @@
+modules:
+  jira:issuePanel:
+    - key: deployguard-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: DeployGuard AI
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs22.x
