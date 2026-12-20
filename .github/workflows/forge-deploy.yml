@@ -11,6 +11,7 @@ on:
           - register-development
           - deploy-development
           - deploy-production
+          - install-demo-production
       accept_forge_terms:
         description: "I accept the Atlassian developer terms for initial registration (registration only)"
         type: boolean
@@ -69,7 +70,18 @@ jobs:
           git add -- forge/manifest.yml
           git commit -m "Register DeployGuard AI Forge app"
           git push origin HEAD:main
+      - name: Install production app on an isolated Forge demo site
+        if: inputs.operation == 'install-demo-production'
+        working-directory: forge
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+        run: |
+          forge site provision
+          forge install --demo-site --product Jira --environment production --confirm-scopes --non-interactive
+          forge install list --environment production --non-interactive
       - name: Lint and deploy
+        if: inputs.operation != 'install-demo-production'
         working-directory: forge
         env:
           FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
