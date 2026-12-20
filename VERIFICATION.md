@@ -14,7 +14,7 @@
 | Live Jira installation | Production installation succeeded on an isolated demo Jira site; status Up-to-date |
 | Live interactive Jira test | Passed on isolated demo issue PLAT-33510: live issue context returned, zero critical vulnerabilities and three completed checks yielded ALLOW 0/100; one critical vulnerability yielded BLOCK 50/100 with explanation. Independent judges’ installation remains untested. |
 | Production installation sharing link | Sharing with anyone enabled with owner approval; Jira link generated and installation landing page verified. Link reserved for judges. |
-| Demo video | English recording plan prepared; live test screenshots captured; video assembly and upload pending |
+| Demo video | English recording plan prepared; 98-second English narrated walkthrough assembled from actual live Jira test screenshots; public YouTube upload pending identity verification |
 | Devpost | English draft prepared; not submitted |
 
 Production deployment: https://github.com/contractforlife-eng/deployguard-ai/actions/runs/50654492960
