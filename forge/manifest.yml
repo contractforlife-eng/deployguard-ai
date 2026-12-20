@@ -15,6 +15,7 @@ resources:
 app:
   runtime:
     name: nodejs22.x
+  id: ari:cloud:ecosystem::app/2f3ed7ef-3a68-4bf5-a9aa-839c75b7a971
 permissions:
   scopes:
     - read:jira-work
