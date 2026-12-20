@@ -31,7 +31,7 @@ After initial production validation, future work could integrate CI test evidenc
 ## Links
 - Source: https://github.com/contractforlife-eng/deployguard-ai
 - Forge production installation URL: Generated and verified; retrieve from the Atlassian Developer Console distribution page for submission (not published in this repository).
-- Public YouTube video (under five minutes): [PENDING — record the verified Jira workflow and upload]
+- Public YouTube video (under five minutes): https://youtu.be/kr6IJ2Iqdn4 — 1:39 narrated walkthrough using actual Jira screenshots. Public selected; YouTube processing pending; verify playback before final submission.
 
 ## Submission gates
-Before submitting manually: registration, deployment and official lint are complete; installation on a separate Jira demo environment and initial live tests are complete; the shareable installation link is generated and its landing page verified. Prepare and upload the English demonstration video, review and complete Devpost manually. See [judge instructions](FORGE_DEPLOYMENT.md). Do not claim completion of any unverified gate.
+Before submitting manually: registration, deployment and official lint are complete; installation on a separate Jira demo environment and initial live tests are complete; the shareable installation link is generated and its landing page verified. English demonstration video is uploaded; verify public playback after processing, review all Devpost fields and submit manually. See [judge instructions](FORGE_DEPLOYMENT.md). Do not claim completion of any unverified gate.
