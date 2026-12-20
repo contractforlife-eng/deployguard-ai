@@ -15,7 +15,7 @@
 | Live interactive Jira test | Passed on isolated demo issue PLAT-33510: live issue context returned, zero critical vulnerabilities and three completed checks yielded ALLOW 0/100; one critical vulnerability yielded BLOCK 50/100 with explanation; missing passing-test evidence yielded REVIEW 35/100, and restoring the evidence returned ALLOW 0/100. Independent judges’ installation remains untested. |
 | Production installation sharing link | Sharing with anyone enabled with owner approval; Jira link generated and installation landing page verified. Get app opens the administrator site picker; only the existing isolated demo site is available in the owner’s account. Independent-account installation not verified. Link reserved for judges. |
 | Demo video | Final 1:35 English narrated walkthrough with English captions, actual live Jira test screenshots and custom thumbnail: https://youtu.be/BIpFrEkbiPY ; YouTube Studio confirms Public and finished SD/HD processing. Continuous screen-recorded interaction is not included. |
-| Devpost | English draft prepared; not submitted |
+| Devpost | Submitted and verified live on December 20, 2026. Submission ID 1321619. Public project: https://devpost.com/software/deployguard-ai-4dpa39 |
 
 Production deployment: https://github.com/contractforlife-eng/deployguard-ai/actions/runs/50654492960
 
@@ -23,4 +23,4 @@ Development deployment: https://github.com/contractforlife-eng/deployguard-ai/ac
 
 Demo installation: https://github.com/contractforlife-eng/deployguard-ai/actions/runs/50654797676
 
-No payment method was added, no paid LLM was enabled and no competition submission was sent. Live interactive tests demonstrate these three scenarios, not competition eligibility or every possible Jira workflow.
+No payment method was added and no paid LLM was enabled. The owner explicitly confirmed the Codegeist submission and eligibility statements before submission. Live interactive tests demonstrate these three scenarios, not competition eligibility or every possible Jira workflow.
