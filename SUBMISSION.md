@@ -20,7 +20,7 @@ Atlassian Forge, Forge UI Kit (React), Forge Resolver and the Forge bridge's aut
 Separating manually supplied evidence from data available directly in Jira, handling missing blocker statuses without implying safety, and making every decision explainable.
 
 ## Accomplishments
-The repository implements the Forge issue panel and the Jira evidence parser, with automated tests covering the risk rules, standard blocking links, unresolved and unknown dependencies, malformed responses and invalid input. Live installation and live judging-environment verification remain to be completed.
+The repository implements the Forge issue panel and the Jira evidence parser, with automated tests covering the risk rules, standard blocking links, unresolved and unknown dependencies, malformed responses and invalid input. Forge lint passed, and DeployGuard AI version 2.0.0 was successfully deployed to both development and production. Production installation and live verification remain to be completed.
 
 ## What we learned
 A trustworthy deployment recommendation should describe data provenance and uncertainty explicitly instead of treating missing information as safe.
@@ -30,8 +30,8 @@ After validating the Jira app in production, future work could integrate CI test
 
 ## Links
 - Source: https://github.com/contractforlife-eng/deployguard-ai
-- Forge production installation URL: [PENDING — generate after production deployment]
+- Forge production installation URL: [PENDING — enable external sharing and verify the real installation link]
 - Public YouTube video (under five minutes): [PENDING — record the verified Jira workflow and upload]
 
 ## Submission gates
-Before submitting manually: register and deploy on Forge, complete official lint, install on a separate Jira test environment, capture actual judge-test outcomes, generate and verify the shareable production installation link, record the actual Jira demonstration, upload a public English video, review and complete Devpost. See [judge instructions](FORGE_DEPLOYMENT.md). Do not claim completion of any unverified gate.
+Before submitting manually: registration, deployment and official lint are complete; install on a separate Jira test environment, capture actual judge-test outcomes, generate and verify the shareable production installation link, record the actual Jira demonstration, upload a public English video, review and complete Devpost. See [judge instructions](FORGE_DEPLOYMENT.md). Do not claim completion of any unverified gate.
