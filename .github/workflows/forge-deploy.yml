@@ -1,0 +1,89 @@
+name: Forge deployment (manual only)
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Register and deploy development, or deploy an existing app"
+        required: true
+        default: deploy-development
+        type: choice
+        options:
+          - register-development
+          - deploy-development
+          - deploy-production
+      accept_forge_terms:
+        description: "I accept the Atlassian developer terms for initial registration (registration only)"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: deployguard-forge
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test code
+        run: npm test
+      - name: Install Forge tools and app dependencies
+        run: |
+          npm install -g @forge/cli@16.2.0
+          npm ci --prefix forge --no-audit --no-fund
+          forge settings set usage-analytics false
+      - name: Register and persist app ID once
+        if: inputs.operation == 'register-development'
+        working-directory: forge
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+          TERMS_ACCEPTED: ${{ inputs.accept_forge_terms }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$FORGE_EMAIL" && test -n "$FORGE_API_TOKEN" || { echo "Missing repository secrets"; exit 1; }
+          test "$TERMS_ACCEPTED" = "true" || { echo "Initial registration requires explicit acceptance of Atlassian developer terms."; exit 1; }
+          if grep -Eq '^[[:space:]]+id:[[:space:]]+ari:cloud:ecosystem::app/' manifest.yml; then
+            echo "App is already registered. Select deploy-development instead."
+            exit 1
+          fi
+          forge whoami
+          forge register "DeployGuard AI" --developer-space-id 7cf283db-154c-4ab2-b932-c2e6a9c80b05 --non-interactive --accept-terms
+          grep -E '^[[:space:]]+id:[[:space:]]+ari:cloud:ecosystem::app/' manifest.yml >> "$GITHUB_STEP_SUMMARY"
+      - name: Persist the non-secret registered app ID in Git
+        if: inputs.operation == 'register-development'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- forge/manifest.yml
+          git commit -m "Register DeployGuard AI Forge app"
+          git push origin HEAD:main
+      - name: Lint and deploy
+        working-directory: forge
+        env:
+          FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+          OPERATION: ${{ inputs.operation }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$FORGE_EMAIL" && test -n "$FORGE_API_TOKEN" || { echo "Missing repository secrets"; exit 1; }
+          grep -Eq '^[[:space:]]+id:[[:space:]]+ari:cloud:ecosystem::app/' manifest.yml || { echo "No registered Forge app ID. Register first."; exit 1; }
+          forge whoami
+          forge lint --non-interactive
+          if [ "$OPERATION" = "deploy-production" ]; then
+            forge deploy -e production --non-interactive
+          else
+            forge deploy -e development --non-interactive
+          fi
