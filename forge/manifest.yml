@@ -6,6 +6,7 @@ modules:
         function: resolver
       render: native
       title: DeployGuard AI
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   function:
     - key: resolver
       handler: index.handler
