@@ -20,7 +20,7 @@ Atlassian Forge, Forge UI Kit (React), Forge Resolver and the Forge bridge's aut
 Separating manually supplied evidence from data available directly in Jira, handling missing blocker statuses without implying safety, and making every decision explainable.
 
 ## Accomplishments
-The repository implements the Forge issue panel and the Jira evidence parser, with automated tests covering the risk rules, standard blocking links, unresolved and unknown dependencies, malformed responses and invalid input. Forge lint passed, and DeployGuard AI version 2.0.0 was successfully deployed to both development and production. Production installation succeeded on an isolated Jira demo site. A real Jira issue test returned live context and verified ALLOW (0/100) and BLOCK (50/100, one critical vulnerability). Independent judges’ installations have not been tested.
+The repository implements the Forge issue panel and the Jira evidence parser, with automated tests covering the risk rules, standard blocking links, unresolved and unknown dependencies, malformed responses and invalid input. Forge lint passed, and DeployGuard AI version 2.0.0 was successfully deployed to both development and production. Production installation succeeded on an isolated Jira demo site. A real Jira issue test returned live context and verified ALLOW (0/100), REVIEW (35/100, missing test evidence), and BLOCK (50/100, one critical vulnerability). Independent judges’ installations have not been tested.
 
 ## What we learned
 A trustworthy deployment recommendation should describe data provenance and uncertainty explicitly instead of treating missing information as safe.
@@ -31,7 +31,7 @@ After initial production validation, future work could integrate CI test evidenc
 ## Links
 - Source: https://github.com/contractforlife-eng/deployguard-ai
 - Forge production installation URL: Generated and verified; retrieve from the Atlassian Developer Console distribution page for submission (not published in this repository).
-- Public YouTube video (under five minutes): https://youtu.be/kr6IJ2Iqdn4 — 1:39 narrated walkthrough using actual Jira screenshots. Public selected; YouTube processing pending; verify playback before final submission.
+- Final public YouTube demo: https://youtu.be/BIpFrEkbiPY — 1:35 English narrated walkthrough with English captions and actual screenshots from live Jira testing. YouTube Studio confirms public visibility and completed SD/HD processing. The video uses screenshots rather than continuous screen-recorded interaction.
 
 ## Submission gates
-Before submitting manually: registration, deployment and official lint are complete; installation on a separate Jira demo environment and initial live tests are complete; the shareable installation link is generated and its landing page verified. English demonstration video is uploaded; verify public playback after processing, review all Devpost fields and submit manually. See [judge instructions](FORGE_DEPLOYMENT.md). Do not claim completion of any unverified gate.
+Before submitting manually: registration, deployment and official lint are complete; installation on a separate Jira demo environment and initial live tests are complete; the shareable installation link is generated and its landing page verified. The final English demonstration video is public and processed. Verify playback and suitability of its demonstration format, paste the actual installation URL into the submission, review all Devpost fields and submit manually. Independent-account installation remains unverified. See [judge instructions](FORGE_DEPLOYMENT.md). Do not claim completion of any unverified gate.
