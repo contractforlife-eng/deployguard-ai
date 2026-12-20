@@ -15,3 +15,6 @@ resources:
 app:
   runtime:
     name: nodejs22.x
+permissions:
+  scopes:
+    - read:jira-work

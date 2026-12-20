@@ -1,24 +1,37 @@
-# DeployGuard AI — submission draft
+# DeployGuard AI — Devpost submission draft (English)
+
+**Category:** Apps for Software Teams (confirm the selection on the live Devpost form).
+**Main technology:** Atlassian Forge + Jira.
+**Bonus prizes:** None selected.
 
 ## Elevator pitch
-Explainable release readiness for engineering teams: assess deployment evidence, expose risks, and produce actionable release recommendations in Jira and a standalone dashboard.
+DeployGuard AI helps software teams explain deployment readiness inside Jira by combining live issue blockers with release evidence and actionable risk findings.
+
+## Inspiration
+A release may look ready in a ticket even when review, rollback planning, test evidence or vulnerability remediation is incomplete. Release coordinators need transparent evidence rather than a black-box recommendation.
 
 ## What it does
-Scores tests, approval, rollback, production exposure, database migration and critical vulnerabilities. Returns ALLOW, REVIEW or BLOCK with reasons. Exports a JSON report from the web dashboard.
+DeployGuard AI presents the current Jira issue and its standard blocking dependencies in a Forge UI Kit issue panel. Teams enter manually confirmed CI, approval, rollback, production, migration and vulnerability evidence. A deterministic engine produces a bounded risk score, ALLOW/REVIEW/BLOCK recommendation and the reasons behind it. Missing Jira context or unknown blocker statuses trigger review, while an open blocker prevents an ALLOW recommendation. The app is advisory and does not control deployment pipelines.
 
-## How it was built
-Node.js, native web UI, Atlassian Forge UI Kit and resolver source. Deterministic rules; no generative AI or external paid API. Railway hosts the standalone demo.
+## How we built it
+Atlassian Forge, Forge UI Kit (React), Forge Resolver and the Forge bridge's authenticated Jira REST API access. The app reads Jira evidence using the current user's permissions and returns explainable rule-based recommendations. A standalone Node.js dashboard provides a separate manual-input demo. No paid LLM calls or trained model are used.
 
-## Demo script (90 seconds)
-1. Open the dashboard and explain the release evidence inputs.
-2. Click Safe demo; show ALLOW and score.
-3. Click Risky demo; show BLOCK, score and remediation findings.
-4. Export the JSON report.
-5. Show the Jira panel only after installing and verifying the Forge app.
+## Challenges
+Separating manually supplied evidence from data available directly in Jira, handling missing blocker statuses without implying safety, and making every decision explainable.
+
+## Accomplishments
+The repository implements the Forge issue panel and the Jira evidence parser, with automated tests covering the risk rules, standard blocking links, unresolved and unknown dependencies, malformed responses and invalid input. Live installation and live judging-environment verification remain to be completed.
+
+## What we learned
+A trustworthy deployment recommendation should describe data provenance and uncertainty explicitly instead of treating missing information as safe.
+
+## What's next
+After validating the Jira app in production, future work could integrate CI test evidence and release approvals with explicit authorization. These are planned, not implemented features.
 
 ## Links
 - Source: https://github.com/contractforlife-eng/deployguard-ai
-- Demo: https://deployguard-ai-production-6c904feb.up.railway.app/
+- Forge production installation URL: [PENDING — generate after production deployment]
+- Public YouTube video (under five minutes): [PENDING — record the verified Jira workflow and upload]
 
-## Outstanding submission gates
-Register Forge app, install on Jira, run Forge lint and live integration test, verify contest eligibility and record actual demo video. No claim of generative AI or automatic enforcement. Submit on Devpost only after these gates.
+## Submission gates
+Before submitting manually: register and deploy on Forge, complete official lint, install on a separate Jira test environment, capture actual judge-test outcomes, generate and verify the shareable production installation link, record the actual Jira demonstration, upload a public English video, review and complete Devpost. See [judge instructions](FORGE_DEPLOYMENT.md). Do not claim completion of any unverified gate.

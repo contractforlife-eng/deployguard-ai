@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {summarizeIssue} from '../forge/src/jira-context.mjs';
+import {assess} from '../src/risk.js';
+const safe={testsPassed:true,approved:true,rollbackReady:true,criticalVulnerabilities:0};
+const issue=(links=[])=>({key:'REL-1',fields:{summary:'Ship release',status:{name:'In progress'},priority:{name:'High'},issuelinks:links}});
+const link=(key,category,direction='inward')=>({id:key,type:{[direction]:'is blocked by'},[direction+'Issue']:{key,fields:{status:{statusCategory:{key:category}}}}});
+test('standard inbound open blocker forces BLOCK',()=>{const c=summarizeIssue(issue([link('BUG-1','indeterminate')]));assert.equal(c.open,1);assert.equal(assess({...safe,jiraBlockers:c.open}).decision,'BLOCK')});
+test('done dependencies do not inflate risk',()=>{const c=summarizeIssue(issue([link('BUG-1','done')]));assert.equal(c.open,0);assert.equal(assess({...safe,jiraBlockers:c.open}).decision,'ALLOW')});
+test('unknown dependency status produces REVIEW',()=>{const c=summarizeIssue(issue([link('BUG-1',undefined)]));assert.equal(c.unknown,1);assert.equal(assess({...safe,jiraUnknownBlockers:c.unknown}).decision,'REVIEW')});
+test('unrelated links and outgoing blocks are not blockers',()=>{const c=summarizeIssue(issue([{type:{outward:'blocks'},outwardIssue:{key:'BUG-2'}}]));assert.equal(c.open,0);assert.equal(c.unknown,0)});
+test('duplicate links are counted once',()=>assert.equal(summarizeIssue(issue([link('BUG-1','new'),link('BUG-1','new')])).open,1));
+test('incomplete Jira response is rejected, missing context requires review',()=>{assert.throws(()=>summarizeIssue({key:'REL-1',fields:{status:{name:'Open'}}}));assert.equal(assess({...safe,jiraContextAvailable:false}).decision,'REVIEW')});
+test('negative and fractional blocker counts are rejected',()=>{assert.throws(()=>assess({...safe,jiraBlockers:-1}));assert.throws(()=>assess({...safe,jiraUnknownBlockers:0.5}))});
