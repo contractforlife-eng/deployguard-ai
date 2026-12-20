@@ -25,7 +25,7 @@ Official docs: [Forge setup](https://developer.atlassian.com/platform/forge/gett
 
 ## Judge instructions (English draft; use after verification)
 
-**Installation link:** [Insert actual public Forge installation link]
+**Installation link:** Use the production Forge installation URL supplied in the Devpost submission (generated from the distribution page; not included in this public repository).
 
 **Requirements:** An Atlassian Cloud site with Jira, a user authorized to install apps, and a Jira project where the judge can create and browse issues and issue links. No additional account, external API key, storage configuration or paid LLM is needed for the app's functionality.
 
@@ -33,7 +33,7 @@ Official docs: [Forge setup](https://developer.atlassian.com/platform/forge/gett
 2. Open or create a Jira issue (for example, a release task). In the issue view, select the DeployGuard AI panel from the app/issue actions.
 3. Confirm the panel displays the real issue key, summary, status and priority. Click Refresh Jira evidence if necessary.
 4. Confirm passing tests, independent approval and rollback readiness, leave production and database migration unchecked, and enter 0 critical vulnerabilities. Click Assess deployment. With no blocking links, the expected result is ALLOW and a risk score of 0.
-5. Enter 1 critical vulnerability, click Assess deployment again, and expect BLOCK with the security finding. Reset the count to 0.
+5. Uncheck Required tests passed, leaving the other evidence unchanged and vulnerability count at 0. Assess again: expected REVIEW, 35/100, with a passing-test finding. Re-check Required tests passed and verify ALLOW 0/100. Enter 1 critical vulnerability, click Assess deployment again, and expect BLOCK with the security finding. Reset the count to 0.
 6. Create a separate open issue and link it to the release issue with the standard **is blocked by** relationship. Refresh Jira evidence, then assess again: expected BLOCK, showing the open dependency.
 7. Move the blocking issue to a Done status and refresh again. With the other evidence unchanged, expect ALLOW.
 8. If a Jira blocking link exists but its status is unavailable, expect REVIEW at minimum. If Jira access fails, the app explicitly displays the unavailable-context message and cannot return ALLOW based solely on otherwise safe manual inputs.
